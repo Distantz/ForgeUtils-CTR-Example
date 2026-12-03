@@ -1,0 +1,53 @@
+<!-- 
+Make sure to set total seats!
+-->
+<TrackedRideCarRoot total_seats_count="4">
+
+	<!--
+	Seats are grouped by "rows" which are aligned seats.
+	This will be used for the gates.
+	-->
+	<seat_rows pool_type="4">
+
+		<!-- 
+		Forward offset from origin of car it seems.
+		so in blender this will be the negative of the y value of the bone.
+		-->
+		<row offset="-0.9909999966621399">
+
+			<!-- 
+			Seat position relative to origin of car.
+			for most coasters z will match the row offset.
+			y is upwards.
+			x is left right.
+			-->
+			<seats pool_type="4">
+				<vector3 x="0.8140000104904175" y="0.6200000047683716" z="-0.9909999966621399" />
+				<vector3 x="0.27399998903274536" y="0.6200000047683716" z="-0.9909999966621399" />
+				<vector3 x="-0.26600000262260437" y="0.6200000047683716" z="-0.9909999966621399" />
+				<vector3 x="-0.8059999942779541" y="0.6200000047683716" z="-0.9909999966621399" />
+			</seats>
+		</row>
+	</seat_rows>
+
+	<!-- 
+	Sizes:
+	x is the length of the car in metres.
+
+	y seems to be a spawning offset within station. But 
+	with 0.5 added as a constant, - is forwards and + is backwards. 
+	leave at zero for no pain.
+
+	z is the starting spawn offset. default is 4m back so if you want
+	for example to place your car 1m from the edge of the station, you
+	would use 3.0. if you want further back, use a negative value.
+	-->
+	<sizes x="0.0" y="-1.9299999475479126" z="0.0" />
+
+	<!-- 
+	This is a reference to a spatial collision object.
+	most are convex hulls and I suggest you do that.
+	look at existing ones (usually in the car ms2 or in a sep physics ms2).
+	-->
+	<hitcheck_model_name>CC_Werewolf_CarR</hitcheck_model_name>
+</TrackedRideCarRoot>
